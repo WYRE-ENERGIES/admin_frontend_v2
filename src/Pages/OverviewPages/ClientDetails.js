@@ -171,12 +171,9 @@ const ClientDetails = () => {
     setMainUserLoading(true);
     try {
       const response = await APIService.get(`/api/v1/accounts/client/${clientId}/main-user/`);
-      setMainUser(response.data.user || null);
-    } catch (error) {
-      notification.error({
-        message: 'Error',
-        description: 'Failed to load main user'
-      });
+      setMainUser(response?.data?.user || null);
+    } catch {
+      setMainUser(null);
     } finally {
       setMainUserLoading(false);
     }
