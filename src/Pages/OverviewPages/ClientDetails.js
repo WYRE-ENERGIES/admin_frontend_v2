@@ -13,7 +13,7 @@ import {
   Col,
   Table
 } from 'antd';
-import { EditOutlined, ArrowLeftOutlined, PlusOutlined, MailOutlined } from '@ant-design/icons';
+import { EditOutlined, ArrowLeftOutlined, PlusOutlined, MailOutlined, UserOutlined } from '@ant-design/icons';
 import { APIService } from '../../config/Api/apiServices';
 import { createMainUser, createBranches, createAdditionalUsers } from './CreateClient';
 import EnvData from '../../config/EnvData';
@@ -505,28 +505,50 @@ const ClientDetails = () => {
         className="page-card"
       >
         <Spin spinning={mainUserLoading}>
-          <Row gutter={[16, 16]}>
-            <Col xs={24} sm={12} md={8}>
-              <Text strong>Username:</Text>
-              <div>{mainUser?.username || '---'}</div>
-            </Col>
-            <Col xs={24} sm={12} md={8}>
-              <Text strong>Name:</Text>
-              <div>{`${mainUser?.first_name || ''} ${mainUser?.last_name || ''}`.trim() || '---'}</div>
-            </Col>
-            <Col xs={24} sm={12} md={8}>
-              <Text strong>Email:</Text>
-              <div>{mainUser?.email || '---'}</div>
-            </Col>
-            <Col xs={24} sm={12} md={8}>
-              <Text strong>Phone Number:</Text>
-              <div>{mainUser?.phone_number || '---'}</div>
-            </Col>
-            <Col xs={24} sm={12} md={8}>
-              <Text strong>Role:</Text>
-              <div>{mainUser?.roles?.name || '---'}</div>
-            </Col>
-          </Row>
+          {hasMainUserData() ? (
+            <Row gutter={[16, 16]}>
+              <Col xs={24} sm={12} md={8}>
+                <Text strong>Username:</Text>
+                <div>{mainUser.username || '---'}</div>
+              </Col>
+              <Col xs={24} sm={12} md={8}>
+                <Text strong>Name:</Text>
+                <div>{`${mainUser.first_name || ''} ${mainUser.last_name || ''}`.trim() || '---'}</div>
+              </Col>
+              <Col xs={24} sm={12} md={8}>
+                <Text strong>Email:</Text>
+                <div>{mainUser.email || '---'}</div>
+              </Col>
+              <Col xs={24} sm={12} md={8}>
+                <Text strong>Phone Number:</Text>
+                <div>{mainUser.phone_number || '---'}</div>
+              </Col>
+              <Col xs={24} sm={12} md={8}>
+                <Text strong>Role:</Text>
+                <div>{mainUser.roles?.name || '---'}</div>
+              </Col>
+            </Row>
+          ) : (
+            <div className="main-user-empty" style={{ visibility: mainUserLoading ? 'hidden' : 'visible' }}>
+              <div className="main-user-empty__icon" aria-hidden="true">
+                <UserOutlined />
+              </div>
+              <div className="main-user-empty__copy">
+                <Text strong>No main user added yet</Text>
+                <Text type="secondary">
+                  This client does not have a client admin. Add one to give them access.
+                </Text>
+              </div>
+              <Button
+                type="primary"
+                className="btn-primary-brand"
+                icon={<PlusOutlined />}
+                onClick={() => setAddingSection('mainUser')}
+              >
+                Add main user
+              </Button>
+            </div>
+          )}
         </Spin>
       </Card>
 

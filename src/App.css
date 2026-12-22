@@ -2752,6 +2752,53 @@ li.ant-menu-item.ant-menu-item-active.ant-menu-item-selected {
   margin-bottom: 16px;
 }
 
+.main-user-empty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background:
+    linear-gradient(105deg, rgba(92, 18, 167, 0.1) 0%, rgba(92, 18, 167, 0.03) 42%, rgba(255, 255, 255, 0.4) 100%);
+  border: 1px solid rgba(92, 18, 167, 0.16);
+}
+
+.main-user-empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #5C12A7;
+  color: #fff;
+  font-size: 18px;
+}
+
+.main-user-empty__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.main-user-empty__copy .ant-typography {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .main-user-empty {
+    flex-wrap: wrap;
+  }
+
+  .main-user-empty .ant-btn {
+    width: 100%;
+  }
+}
+
 .btn-primary-brand {
   background: #5C12A7 !important;
   border-color: #5C12A7 !important;
