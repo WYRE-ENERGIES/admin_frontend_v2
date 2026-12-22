@@ -26,4 +26,15 @@ const authHelper = () => {
     }
 };
 
+/** True when the signed-in user is SUPERADMIN (backend `roles == 1`). */
+export const isSuperAdminUser = () => {
+    try {
+        const { access } = JSON.parse(localStorage.getItem('loggedWyreUserAdmin'));
+        const user = jwtDecode(access);
+        return String(user.role_text || '').toUpperCase() === 'SUPERADMIN' || user.roles === 1;
+    } catch (error) {
+        return false;
+    }
+};
+
 export default authHelper;

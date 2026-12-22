@@ -32,6 +32,7 @@ import {
   forceLoginSolarBranch,
 } from '../../redux/actions/solarMgt/solarMgt.action';
 import EnvData from '../../config/EnvData';
+import SolarMgtTabs from './SolarMgtTabs';
 import './SolarMgt.css';
 
 const { Title, Text } = Typography;
@@ -560,6 +561,7 @@ const SolarMgt = ({
           Live snapshot across all Wyre-managed plants
         </Text>
       </div>
+      <SolarMgtTabs />
 
       <div className="solar-mgt-cards">
         {cards.map((card) => (
