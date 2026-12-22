@@ -50,7 +50,10 @@ function OtherSideMenu({ collapsed, setCollapsed, logUserOut }) {
   }, []);
 
   useEffect(() => {
-    setSelectedLocation(location.pathname);
+    // Night battery pages live under Solar Management, so keep that item highlighted.
+    setSelectedLocation(
+      location.pathname.startsWith('/solar-management/') ? '/solar-management' : location.pathname
+    );
   }, [location.pathname]);
 
   const logOut = () => {

@@ -1,0 +1,429 @@
+/* ==================================================
+   Night battery (list + branch detail)
+   Builds on the .solar-* styles in SolarMgt.css
+   ================================================== */
+
+.nb-strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.nb-muted,
+.nb-sub {
+  color: #6b7280;
+}
+
+.nb-sub {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.nb-loading-note {
+  font-size: 12px;
+}
+
+.nb-th-info {
+  white-space: nowrap;
+}
+
+/* ---------- Tables ---------- */
+.nb-table .ant-table {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-table .ant-table-thead > tr > th {
+  background: #fafafa;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nb-branch-link {
+  font-weight: 600;
+  color: #111827;
+  text-decoration: none;
+}
+
+.nb-branch-link:hover {
+  color: #5c12a7;
+  text-decoration: underline;
+}
+
+.nb-footnote {
+  padding: 12px 22px;
+  font-size: 12px;
+  color: #6b7280;
+  border-top: 1px solid #f0f0f0;
+}
+
+.nb-table .nb-row-empty,
+.nb-table .nb-row-empty .nb-strong {
+  color: #9ca3af;
+}
+
+.nb-table .ant-table-tbody > tr.nb-row-empty {
+  background: #fafafa;
+  cursor: default;
+}
+
+/* ---------- Severity ---------- */
+.nb-severity {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.nb-severity .anticon {
+  margin-top: 3px;
+}
+
+.nb-severity--high {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.nb-severity--medium {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.nb-severity--low {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.nb-severity--none {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+/* ---------- Energy source bar and legends ---------- */
+.nb-source-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 6px;
+}
+
+.nb-source-bar > span {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.nb-source--large {
+  margin-bottom: 18px;
+}
+
+.nb-source--large .nb-source-bar {
+  height: 14px;
+  margin: 0 0 10px;
+}
+
+.nb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #374151;
+}
+
+.nb-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nb-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.nb-legend-line {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  vertical-align: middle;
+}
+
+/* ---------- Branch detail ---------- */
+.nb-back {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5c12a7;
+  text-decoration: none;
+}
+
+.nb-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nb-loading {
+  min-height: 320px;
+}
+
+.nb-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nb-card {
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 18px 22px;
+  min-width: 0;
+}
+
+.nb-card--wide {
+  grid-column: 1 / -1;
+}
+
+.nb-card--tall {
+  grid-row: span 2;
+}
+
+.nb-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nb-card-note {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.nb-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.nb-facts dt {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.nb-facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.nb-stat-label {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.nb-stat-value {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #5c12a7;
+}
+
+/* ---------- Recommendations ---------- */
+.nb-all-clear {
+  margin: 0;
+  font-size: 13px;
+  color: #166534;
+}
+
+.nb-recommendations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nb-recommendations > li {
+  padding: 14px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.nb-recommendations > li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.nb-recommendations > li:last-child {
+  padding-bottom: 0;
+}
+
+.nb-recommendation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.nb-recommendation-head h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nb-recommendations p {
+  max-width: 90ch;
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.nb-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.nb-evidence b {
+  color: #374151;
+}
+
+/* ---------- Hourly profile ---------- */
+.nb-profile {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.nb-profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.nb-profile-head h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nb-chart-title {
+  margin: 12px 0 2px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.nb-chart-tooltip {
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.nb-chart-tooltip .nb-legend-line {
+  margin-right: 6px;
+}
+
+/* ---------- Expanded night ---------- */
+.nb-night-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 8px 4px;
+}
+
+.nb-night-extra h5 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c12a7;
+}
+
+.nb-night-extra .nb-facts {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px 16px;
+}
+
+.nb-night-extra .nb-facts dd {
+  font-size: 13px;
+}
+
+.nb-outages {
+  margin: 12px 0 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: #374151;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .nb-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nb-card--tall {
+    grid-row: auto;
+  }
+
+  .nb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .solar-watchlist-bar .ant-segmented-item-label {
+    padding: 0 6px;
+  }
+
+  .nb-card {
+    padding: 16px;
+  }
+
+  .nb-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nb-night-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

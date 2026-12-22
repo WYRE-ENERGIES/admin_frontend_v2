@@ -31,6 +31,33 @@
   color: #6b7280;
 }
 
+/* ---------- Section tabs ---------- */
+.solar-mgt-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.solar-mgt-tab {
+  padding: 8px 12px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+}
+
+.solar-mgt-tab:hover {
+  color: #5C12A7;
+}
+
+.solar-mgt-tab.is-active {
+  color: #5C12A7;
+  font-weight: 600;
+  border-bottom-color: #5C12A7;
+}
+
 /* ---------- KPI Cards ---------- */
 .solar-mgt-cards {
   display: grid;
